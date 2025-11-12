@@ -1,0 +1,15 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Simple Lambda function example
+
+Resources:
+  MyLambda:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: helloLambda
+      Handler: index.handler
+      Role: !GetAtt MyLambdaRole.Arn
+      Runtime: python3.9
+      Code:
+        ZipFile: |
+          def handler(event, context):
+              return {"statusCode": 200, "body": "Hello from Lambda!"}
